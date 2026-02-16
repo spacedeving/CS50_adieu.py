@@ -1,0 +1,33 @@
+adieu.py
+
+import inflect
+
+song = "Adieu"
+def main():
+
+    # make the inflect engine
+    p = inflect.engine()
+
+    names = []
+
+    # repeatedly prompt user for name until they stop with ctrl d or for windows ctrl z
+    while True:
+        try:
+            name = input("Name:")
+            names.append(name)
+
+        except EOFError:
+            # break the loop
+            print()
+            break
+
+    # this will use inflect to automattically add commas where need and "and", the inflect is accessed via the 'p'
+    formatted_names = p.join(names)
+
+    # print last output with adieu
+
+    print(f"Adieu, adieu, to {formatted_names}")
+
+if __name__ == "__main__":
+    main()
+
